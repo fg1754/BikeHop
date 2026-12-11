@@ -1,8 +1,8 @@
 //
 //  BikeHopApp.swift
-//  BikeHop
+//  BikeHop - ISTE-454 final project
 //
-//  Created by Frane Gobin on 11.12.2026..
+//  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
 
 import SwiftUI

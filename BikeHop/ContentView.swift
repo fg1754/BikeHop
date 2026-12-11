@@ -1,21 +1,44 @@
 //
 //  ContentView.swift
-//  BikeHop
+//  BikeHop - ISTE-454 second-chance final project
 //
-//  Created by Frane Gobin on 11.12.2026..
+//  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
+//
 //
 
 import SwiftUI
 
+enum AppTab: Hashable {
+    case map, stations, rides, city
+}
+
 struct ContentView: View {
+    @State private var selectedTab = AppTab.stations
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $selectedTab) {
+            Tab("Map", systemImage: "map", value: AppTab.map) {
+                TemporaryView(title: "Map", detail: "tbd by nik")
+            }
+            Tab("Stations", systemImage: "bicycle", value: AppTab.stations) {
+                TemporaryView(title: "Stations", detail: "tbd by frane")
+            }
+            Tab("Rides", systemImage: "clock.arrow.circlepath", value: AppTab.rides) {
+                TemporaryView(title: "Rides", detail: "tbd by nik")
+            }
+            Tab("City", systemImage: "building.2", value: AppTab.city) {
+                TemporaryView(title: "City", detail: "tbd by nik")
+            }
         }
-        .padding()
+    }
+}
+
+struct TemporaryView: View {
+    let title: String
+    let detail: String
+
+    var body: some View {
+        ContentUnavailableView(title, systemImage: "hammer", description: Text(detail))
     }
 }
 
