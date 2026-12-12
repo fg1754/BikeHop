@@ -14,11 +14,13 @@ enum AppTab: Hashable {
 
 struct ContentView: View {
     @State private var selectedTab = AppTab.stations
+    @Environment(LocationManager.self) private var location
 
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab("Map", systemImage: "map", value: AppTab.map) {
                 TemporaryView(title: "Map", detail: "tbd by nik")
+                    .onAppear { location.requestPermission() }
             }
             Tab("Stations", systemImage: "bicycle", value: AppTab.stations) {
                 TemporaryView(title: "Stations", detail: "tbd by frane")
@@ -44,4 +46,5 @@ struct TemporaryView: View {
 
 #Preview {
     ContentView()
+        .environment(LocationManager())
 }

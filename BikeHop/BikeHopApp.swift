@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct BikeHopApp: App {
+    @State private var location = LocationManager()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(location)
         }
     }
 }
