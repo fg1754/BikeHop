@@ -23,7 +23,7 @@ struct NetworkLocation: Codable {
     var city: String
     var country: String
     var latitude: Double
-    var longtitude: Double
+    var longitude: Double
 }
 
 // GET https://api.citybik.es/v2/networks/nextbike-zagreb

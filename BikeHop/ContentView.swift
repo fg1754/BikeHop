@@ -23,7 +23,7 @@ struct ContentView: View {
                     .onAppear { location.requestPermission() }
             }
             Tab("Stations", systemImage: "bicycle", value: AppTab.stations) {
-                TemporaryView(title: "Stations", detail: "tbd by frane")
+                StationsView()
             }
             Tab("Rides", systemImage: "clock.arrow.circlepath", value: AppTab.rides) {
                 TemporaryView(title: "Rides", detail: "tbd by nik")
@@ -47,4 +47,5 @@ struct TemporaryView: View {
 #Preview {
     ContentView()
         .environment(LocationManager())
+        .environment(StationsViewModel())
 }

@@ -14,19 +14,19 @@ struct Station: Codable, Identifiable, Hashable {
     var id: String
     var name: String
     var latitude: Double
-    var longtitude: Double
+    var longitude: Double
     var freeBikes: Int
     var emptySlots: Int?
     var timestamp: String
 
 
     enum CodingKeys: String, CodingKey {
-        case id, name, latitude, longtitude, timestamp
+        case id, name, latitude, longitude, timestamp
         case freeBikes = "free_bikes"
         case emptySlots = "empty_slots"
     }
 
     var coordinate: CLLocationCoordinate2D {
-        CLLocationCoordinate2D(latitude: latitude, longitude: longtitude)
+        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 }
