@@ -31,6 +31,12 @@ struct RidesView: View {
         let weekAgo = Calendar.current.date(byAdding: .day, value: -7, to: .now) ?? .now
         return finishedRides.filter { $0.startedAt >= weekAgo }
     }
+    
+    private var pickerStations: [Station] {
+        let sorted = viewModel.stations.sorted { $0.name < $1.name }
+        guard let ride = activeRide else { return sorted }
+        return sorted.filter { $0.name != ride.startStationName }
+    }
 
     private func durationText(_ seconds: TimeInterval) -> String {
         let total = Int(seconds)
@@ -57,7 +63,7 @@ struct RidesView: View {
                     }
                     Picker("Station", selection: $selectedStationID) {
                         Text("Choose a station").tag("")
-                        ForEach(viewModel.stations.sorted { $0.name < $1.name }) { station in
+                        ForEach(pickerStations) { station in
                             Text(station.name).tag(station.id)
                         }
                     }

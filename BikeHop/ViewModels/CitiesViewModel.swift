@@ -7,10 +7,8 @@
 
 import Foundation
 import CoreLocation
-import Observation
 
 @Observable
-@MainActor
 final class CitiesViewModel {
     var networks: [Network] = []
     var isLoading = false

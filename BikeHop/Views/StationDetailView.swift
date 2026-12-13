@@ -7,12 +7,11 @@
 
 import SwiftUI
 import MapKit
-import CoreLocation
 import SwiftData
 
 struct StationDetailView: View {
     let station: Station
-    @Environment(LocationManager.self) private var location
+    let distanceText: String?
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [FavoriteStation]
     @AppStorage("networkID") private var networkID = "nextbike-zagreb"
@@ -92,16 +91,6 @@ struct StationDetailView: View {
         return station.timestamp
     }
 
-    private var distanceText: String? {
-        guard let userLocation = location.location else { return nil }
-        let stationLocation = CLLocation(latitude: station.latitude, longitude: station.longitude)
-        let meters = stationLocation.distance(from: userLocation)
-        if meters < 1000 {
-            return "\(Int(meters)) m"
-        }
-        return String(format: "%.1f km", meters / 1000)
-    }
-
     private func openWalkingDirections() {
         let stationLocation = CLLocation(latitude: station.latitude,
                                          longitude: station.longitude)
@@ -131,8 +120,8 @@ struct StationDetailView: View {
                                            longitude: 15.9775,
                                            freeBikes: 5,
                                            emptySlots: 7,
-                                           timestamp: "2026-12-13T12:00:00.000000Z"))
+                                           timestamp: "2026-12-13T12:00:00.000000Z"),
+                                    distanceText: "350 m")
     }
-    .environment(LocationManager())
     .modelContainer(for: FavoriteStation.self, inMemory: true)
 }

@@ -72,12 +72,12 @@ struct StationsView: View {
             .bikeHopBackground()
             .refreshable { await viewModel.load(networkID: networkID) }
             .task(id: networkID) { await viewModel.load(networkID: networkID) }
-            .onAppear { location.requestPermission() }
         }
     }
 
     private func stationLink(_ station: Station) -> some View {
-        NavigationLink(destination: StationDetailView(station: station)) {
+        NavigationLink(destination: StationDetailView(station: station,
+                                                      distanceText: distanceText(for: station))) {
             StationRow(station: station, distanceText: distanceText(for: station))
         }
     }

@@ -55,7 +55,6 @@ struct CityView: View {
             .bikeHopBackground()
             .task { await cities.load() }
             .searchable(text: $cities.searchText, prompt: "Search city or country code")
-            .onAppear { location.requestPermission() }
         }
     }
 }

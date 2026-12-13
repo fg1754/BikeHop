@@ -38,6 +38,8 @@ class StationsViewModel {
             let decoded = try JSONDecoder().decode(NetworkDetailResponse.self, from: data)
             stations = decoded.network.stations
             networkName = decoded.network.name
+        } catch is CancellationError {
+        } catch let error as URLError where error.code == .cancelled {
         } catch {
             print("error loading stations: \(error)")
             if stations.isEmpty {
@@ -49,3 +51,5 @@ class StationsViewModel {
         isLoading = false
     }
 }
+
+

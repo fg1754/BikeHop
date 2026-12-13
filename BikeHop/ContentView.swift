@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  BikeHop - ISTE-454 second-chance final project
+//  BikeHop - ISTE-454 final project
 //
 //  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
@@ -21,7 +21,6 @@ struct ContentView: View {
         TabView(selection: $selectedTab) {
             Tab("Map", systemImage: "map", value: AppTab.map) {
                 MapView()
-                    .onAppear { location.requestPermission() }
             }
             Tab("Stations", systemImage: "bicycle", value: AppTab.stations) {
                 StationsView()
@@ -33,15 +32,7 @@ struct ContentView: View {
                 CityView()
             }
         }
-    }
-}
-
-struct TemporaryView: View {
-    let title: String
-    let detail: String
-
-    var body: some View {
-        ContentUnavailableView(title, systemImage: "hammer", description: Text(detail))
+        .task { await location.startCurrentLocationUpdates() }
     }
 }
 

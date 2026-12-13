@@ -1,8 +1,8 @@
 //
 //  BikeColors.swift
-//  BikeHop
+//  BikeHop - ISTE-454 final project
 //
-//  Created by Nik Kaucic on 13.12.2026..
+//  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
 
 import SwiftUI

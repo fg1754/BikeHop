@@ -5,47 +5,21 @@
 //  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
 
-
 import CoreLocation
-import Observation
-
 
 @Observable
-final class LocationManager: NSObject, CLLocationManagerDelegate {
-    
-    
-    private let manager = CLLocationManager()
+class LocationManager {
     var location: CLLocation?
-    var authorizationStatus: CLAuthorizationStatus = .notDetermined
-    
 
-    override init() {
-        super.init()
-        manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-        manager.distanceFilter = 50
-        authorizationStatus = manager.authorizationStatus
-    }
-
-    func requestPermission() {
-        manager.requestWhenInUseAuthorization()
-    }
-
-    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        let status = manager.authorizationStatus
-        Task { @MainActor in
-            authorizationStatus = status
-            if status == .authorizedWhenInUse || status == .authorizedAlways {
-                self.manager.startUpdatingLocation()
+    func startCurrentLocationUpdates() async {
+        do {
+            for try await update in CLLocationUpdate.liveUpdates() {
+                if let newLocation = update.location {
+                    location = newLocation
+                }
             }
-        }
-    }
-
-    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let last = locations.last else { return }
-        Task { @MainActor in
-            location = last
+        } catch {
+            print("location error: \(error)")
         }
     }
 }
-
