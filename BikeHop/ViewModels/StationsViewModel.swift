@@ -4,7 +4,6 @@
 //
 //  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
-//
 
 import Foundation
 
@@ -14,8 +13,14 @@ class StationsViewModel {
     var networkName = ""
     var isLoading = false
     var errorMessage: String? = nil
+    private var loadedNetworkID = ""
 
     func load(networkID: String) async {
+        if networkID != loadedNetworkID {
+            stations = []
+            networkName = ""
+            loadedNetworkID = networkID
+        }
         isLoading = true
         errorMessage = nil
         guard let url = URL(string: "https://api.citybik.es/v2/networks/\(networkID)") else {

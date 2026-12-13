@@ -4,9 +4,10 @@
 //
 //  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
-//
+
 
 import SwiftUI
+import SwiftData
 
 enum AppTab: Hashable {
     case map, stations, rides, city
@@ -48,4 +49,5 @@ struct TemporaryView: View {
     ContentView()
         .environment(LocationManager())
         .environment(StationsViewModel())
+        .modelContainer(for: [FavoriteStation.self, Ride.self], inMemory: true)
 }

@@ -4,15 +4,16 @@
 //
 //  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
-//
 
 import SwiftUI
 import CoreLocation
+import SwiftData
 
 struct StationsView: View {
     @Environment(StationsViewModel.self) private var viewModel
     @Environment(LocationManager.self) private var location
     @AppStorage("networkID") private var networkID = "nextbike-zagreb"
+    @Query(sort: \FavoriteStation.addedAt) private var favorites: [FavoriteStation]
 
     private var sortedStations: [Station] {
         guard let userLocation = location.location else {
@@ -22,6 +23,13 @@ struct StationsView: View {
             (station: station, meters: distance(to: station, from: userLocation))
         }
         return withDistance.sorted { $0.meters < $1.meters }.map { $0.station }
+    }
+
+    private var favoriteStations: [Station] {
+        let ids = favorites
+            .filter { $0.networkID == networkID }
+            .map { $0.stationID }
+        return sortedStations.filter { ids.contains($0.id) }
     }
 
     var body: some View {
@@ -45,8 +53,17 @@ struct StationsView: View {
                             Label(message, systemImage: "wifi.slash")
                                 .foregroundStyle(.orange)
                         }
-                        ForEach(sortedStations) { station in
-                            StationRow(station: station, distanceText: distanceText(for: station))
+                        if !favoriteStations.isEmpty {
+                            Section("Favourites") {
+                                ForEach(favoriteStations) { station in
+                                    stationLink(station)
+                                }
+                            }
+                        }
+                        Section("All stations") {
+                            ForEach(sortedStations) { station in
+                                stationLink(station)
+                            }
                         }
                     }
                 }
@@ -55,6 +72,12 @@ struct StationsView: View {
             .refreshable { await viewModel.load(networkID: networkID) }
             .task(id: networkID) { await viewModel.load(networkID: networkID) }
             .onAppear { location.requestPermission() }
+        }
+    }
+
+    private func stationLink(_ station: Station) -> some View {
+        NavigationLink(destination: StationDetailView(station: station)) {
+            StationRow(station: station, distanceText: distanceText(for: station))
         }
     }
 
@@ -107,4 +130,5 @@ struct StationRow: View {
     StationsView()
         .environment(StationsViewModel())
         .environment(LocationManager())
+        .modelContainer(for: FavoriteStation.self, inMemory: true)
 }

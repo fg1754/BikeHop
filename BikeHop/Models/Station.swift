@@ -4,7 +4,7 @@
 //
 //  Frane Gobin (fg1754) and Nik Kaucic (nk5431)
 //
-//
+
 
 import Foundation
 import CoreLocation
