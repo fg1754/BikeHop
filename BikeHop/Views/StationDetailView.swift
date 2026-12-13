@@ -29,6 +29,7 @@ struct StationDetailView: View {
                     Spacer()
                     Text("\(station.freeBikes)")
                         .bold()
+                        .foregroundStyle(Color.bikes(station.freeBikes))
                 }
                 if let slots = station.emptySlots {
                     HStack {
@@ -63,6 +64,8 @@ struct StationDetailView: View {
                 } label: {
                     Label("Walking directions", systemImage: "figure.walk")
                 }
+                .buttonStyle(.borderedProminent)
+                .tint(.blue)
             }
 
             Section {
@@ -72,9 +75,12 @@ struct StationDetailView: View {
                     Label(isFavorite ? "Remove from favourites" : "Add to favourites",
                           systemImage: isFavorite ? "heart.fill" : "heart")
                 }
+                .buttonStyle(.bordered)
+                .tint(.pink)
             }
         }
         .navigationTitle(station.name)
+        .bikeHopBackground()
         .navigationBarTitleDisplayMode(.inline)
     }
 

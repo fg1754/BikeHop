@@ -20,14 +20,14 @@ struct ContentView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab("Map", systemImage: "map", value: AppTab.map) {
-                TemporaryView(title: "Map", detail: "tbd by nik")
+                MapView()
                     .onAppear { location.requestPermission() }
             }
             Tab("Stations", systemImage: "bicycle", value: AppTab.stations) {
                 StationsView()
             }
             Tab("Rides", systemImage: "clock.arrow.circlepath", value: AppTab.rides) {
-                TemporaryView(title: "Rides", detail: "tbd by nik")
+                RidesView()
             }
             Tab("City", systemImage: "building.2", value: AppTab.city) {
                 CityView()

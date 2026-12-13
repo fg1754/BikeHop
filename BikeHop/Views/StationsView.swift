@@ -69,6 +69,7 @@ struct StationsView: View {
                 }
             }
             .navigationTitle(viewModel.networkName.isEmpty ? "Stations" : viewModel.networkName)
+            .bikeHopBackground()
             .refreshable { await viewModel.load(networkID: networkID) }
             .task(id: networkID) { await viewModel.load(networkID: networkID) }
             .onAppear { location.requestPermission() }
@@ -102,7 +103,7 @@ struct StationRow: View {
     var body: some View {
         HStack {
             Image(systemName: "bicycle")
-                .foregroundStyle(station.freeBikes > 0 ? .green : .gray)
+                .foregroundStyle(Color.bikes(station.freeBikes))
             VStack(alignment: .leading) {
                 Text(station.name)
                     .font(.headline)

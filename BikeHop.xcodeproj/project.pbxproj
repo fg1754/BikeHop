@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CB1EB69A30CEE82B00AF3C34 /* Pow in Frameworks */ = {isa = PBXBuildFile; productRef = CB1EB69930CEE82B00AF3C34 /* Pow */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		CF98104A30CC53C6005284BA /* BikeHop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BikeHop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CB1EB69A30CEE82B00AF3C34 /* Pow in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = BikeHop;
 			packageProductDependencies = (
+				CB1EB69930CEE82B00AF3C34 /* Pow */,
 			);
 			productName = BikeHop;
 			productReference = CF98104A30CC53C6005284BA /* BikeHop.app */;
@@ -94,6 +100,9 @@
 			);
 			mainGroup = CF98104130CC53C6005284BA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CB1EB69830CEE82B00AF3C34 /* XCRemoteSwiftPackageReference "Pow" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CF98104B30CC53C6005284BA /* Products */;
 			projectDirPath = "";
@@ -332,6 +341,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CB1EB69830CEE82B00AF3C34 /* XCRemoteSwiftPackageReference "Pow" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/EmergeTools/Pow";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.6;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CB1EB69930CEE82B00AF3C34 /* Pow */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB1EB69830CEE82B00AF3C34 /* XCRemoteSwiftPackageReference "Pow" */;
+			productName = Pow;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CF98104230CC53C6005284BA /* Project object */;
 }
