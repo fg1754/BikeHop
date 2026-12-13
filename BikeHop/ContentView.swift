@@ -29,7 +29,7 @@ struct ContentView: View {
                 TemporaryView(title: "Rides", detail: "tbd by nik")
             }
             Tab("City", systemImage: "building.2", value: AppTab.city) {
-                TemporaryView(title: "City", detail: "tbd by nik")
+                CityView()
             }
         }
     }

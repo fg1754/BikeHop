@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct BikeHopApp: App {
@@ -17,6 +18,7 @@ struct BikeHopApp: App {
             ContentView()
                 .environment(location)
                 .environment(stations)
+                .modelContainer(for: [FavoriteStation.self, Ride.self])
         }
     }
 }
